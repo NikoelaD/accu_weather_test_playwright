@@ -17,7 +17,7 @@ export class CurrentWeatherPage {
       .locator(
         `//div[contains(@class, 'spaced-content') and contains(@class, 'detail')][.//span[@class='label' and normalize-space(text())='${label}']]//span[@class='value']`
       )
-      .first();
+      .first(); //?
     await todayLocator.waitFor({ state: "visible" });
     let todayInfoText = (await todayLocator.innerText())?.trim();
     return todayInfoText;
@@ -31,7 +31,7 @@ export class CurrentWeatherPage {
       this.getTodayCityLabelInfo(TodayWeatherMetric.AirQuality),
     ]);
 
-    const windNum = parseInt(rawWind?.match(/\d+/)?.[0] ?? "0", 10);
+    const windNum = Number(rawWind?.match(/\d+/)?.[0] ?? "0"); //?
     const windGustNum = parseInt(rawWindGust?.match(/\d+/)?.[0] ?? "0", 10);
 
     const result = {

@@ -48,7 +48,7 @@ export class UIActions {
     await this.popUpLocator.click();
   }
 
-  async openCity(city: string = "Sofia-Capital BG") {
+  async openCity(city: string = "Sofia-Capital BG") { // search samostoqtelna edinica
     await this.searchInputLocator.fill(city);
     await this.page.keyboard.press("Enter");
   }
